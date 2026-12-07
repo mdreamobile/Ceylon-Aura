@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CEYLON AURA — Luxury Timepieces & Accessories</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="antialiased selection:bg-amber-500 selection:text-black">
+
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 flex translate-y-20 items-center gap-3 rounded-full border border-amber-500/30 bg-zinc-900/95 px-5 py-3 text-sm font-medium text-white shadow-2xl backdrop-blur-md transition-all duration-300 opacity-0">
+    <span class="flex h-6 w-6 items-center justify-center rounded-full bg-amber-500/20 text-amber-400">
+      <i data-lucide="sparkles" class="h-3.5 w-3.5"></i>
+    </span>
+    <span id="toastMsg">Added to your bag</span>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 z-40 w-full border-b border-white/10 bg-zinc-950/80 backdrop-blur-lg">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-4 sm:px-8">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="flex h-9 w-9 items-center justify-center rounded-full border border-amber-500/50 bg-gradient-to-tr from-amber-600 to-amber-400 text-zinc-950">
+          <i data-lucide="crown" class="h-5 w-5"></i>
+        </div>
+        <span class="font-serif-luxury text-xl font-bold tracking-wider text-white">CEYLON <span class="text-amber-400">AURA</span></span>
+      </a>
+
+      <nav class="hidden items-center gap-8 text-sm font-medium text-zinc-400 md:flex">
+        <a href="#collection" class="transition hover:text-amber-400">Collections</a>
+        <a href="#craftsmanship" class="transition hover:text-amber-400">Craftsmanship</a>
+      </nav>
+
+      <div class="flex items-center gap-4">
+        <button id="openCartBtn" class="group relative flex items-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-4 py-2 text-sm font-medium text-white transition hover:border-amber-400/50 hover:bg-amber-500/10">
+          <i data-lucide="shopping-bag" class="h-4 w-4 text-amber-400 transition group-hover:scale-110"></i>
+          <span>Bag</span>
+          <span id="bagCount" class="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-amber-500 px-1.5 text-xs font-bold text-zinc-950">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative flex min-h-[90vh] items-center overflow-hidden pt-20">
+    <div class="absolute inset-0 z-0">
+      <img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?auto=format&fit=crop&w=1920&q=80" alt="Luxury Watch Background" class="h-full w-full object-cover object-center opacity-40" />
+      <div class="absolute inset-0 bg-gradient-to-r from-zinc-950 via-zinc-950/85 to-transparent"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-zinc-950/50"></div>
+    </div>
+
+    <div class="relative z-10 mx-auto max-w-7xl px-4 py-20 sm:px-8">
+      <div class="max-w-2xl">
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-500/30 bg-amber-500/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-widest text-amber-400">
+          <span class="h-1.5 w-1.5 rounded-full bg-amber-400 animate-ping"></span>
+          2026 Autumn / Winter Series
+        </div>
+        <h1 class="font-serif-luxury mt-6 text-4xl font-bold leading-tight text-white sm:text-6xl lg:text-7xl">
+          Timeless Elegance, <br />
+          <span class="italic text-amber-400">Crafted to Perfection.</span>
+        </h1>
+        <p class="mt-6 text-base leading-relaxed text-zinc-300 sm:text-lg">
+          Discover handcrafted chronographs, polarized eyewear, and full-grain leather essentials designed for individuals who value precision and prestige.
+        </p>
+        <div class="mt-8 flex flex-wrap items-center gap-4">
+          <a href="#collection" class="rounded-full bg-amber-500 px-8 py-3.5 text-sm font-bold text-zinc-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-400">
+            Explore Collection
+          </a>
+          <a href="#craftsmanship" class="rounded-full border border-white/20 bg-white/5 px-8 py-3.5 text-sm font-semibold text-white backdrop-blur transition hover:bg-white/10">
+            Our Heritage
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Filter & Product Grid -->
+  <section id="collection" class="mx-auto max-w-7xl px-4 py-20 sm:px-8">
+    <div class="flex flex-col justify-between gap-6 border-b border-white/10 pb-8 md:flex-row md:items-end">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Curated Catalog</span>
+        <h2 class="font-serif-luxury mt-2 text-3xl font-bold text-white sm:text-4xl">Signature Pieces</h2>
+      </div>
+
+      <div class="flex flex-wrap gap-2" id="filterBtns">
+        <button data-filter="all" class="filter-btn rounded-full bg-amber-500 px-5 py-2 text-xs font-bold text-zinc-950 transition">All Items</button>
+        <button data-filter="watches" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-amber-400/50">Timepieces</button>
+        <button data-filter="eyewear" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-amber-400/50">Eyewear</button>
+        <button data-filter="leather" class="filter-btn rounded-full border border-white/15 bg-zinc-900 px-5 py-2 text-xs font-semibold text-zinc-300 transition hover:border-amber-400/50">Leather Goods</button>
+      </div>
+    </div>
+
+    <div id="productsContainer" class="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"></div>
+  </section>
+
+  <!-- Feature Banner -->
+  <section id="craftsmanship" class="border-y border-white/10 bg-zinc-900/50 py-20">
+    <div class="mx-auto grid max-w-7xl gap-12 px-4 sm:px-8 lg:grid-cols-2 lg:items-center">
+      <div class="relative overflow-hidden rounded-3xl border border-white/10">
+        <img src="https://images.unsplash.com/photo-1614164185128-e4ec99c436d7?auto=format&fit=crop&w=1000&q=80" alt="Watch Mechanism" class="h-[400px] w-full object-cover transition duration-700 hover:scale-105" />
+      </div>
+      <div>
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">Swiss-Grade Precision</span>
+        <h3 class="font-serif-luxury mt-3 text-3xl font-bold text-white sm:text-4xl">Engineered for Generations</h3>
+        <p class="mt-4 leading-relaxed text-zinc-400">
+          Every timepiece in the Ceylon Aura collection undergoes 120 hours of rigorous testing. Featuring sapphire crystal glass, surgical-grade 316L stainless steel, and genuine Italian calfskin straps.
+        </p>
+        <div class="mt-8 grid grid-cols-2 gap-6 border-t border-white/10 pt-8">
+          <div>
+            <p class="font-serif-luxury text-2xl font-bold text-amber-400">5 ATM</p>
+            <p class="mt-1 text-xs text-zinc-400">Water Resistance Certified</p>
+          </div>
+          <div>
+            <p class="font-serif-luxury text-2xl font-bold text-amber-400">5 Years</p>
+            <p class="mt-1 text-xs text-zinc-400">International Movement Warranty</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quick View Modal -->
+  <div id="quickModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
+    <div class="relative w-full max-w-2xl overflow-hidden rounded-3xl border border-white/15 bg-zinc-900 shadow-2xl">
+      <button id="closeModalBtn" class="absolute right-4 top-4 z-10 rounded-full bg-black/50 p-2 text-zinc-300 hover:bg-amber-500 hover:text-black">
+        <i data-lucide="x" class="h-5 w-5"></i>
+      </button>
+      <div id="modalBody" class="grid md:grid-cols-2"></div>
+    </div>
+  </div>
+
+  <!-- Slide-over Shopping Bag -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 hidden justify-end bg-black/75 backdrop-blur-sm">
+    <div class="flex h-full w-full max-w-md flex-col border-l border-white/10 bg-zinc-950 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-white/10 px-6 py-5">
+        <h3 class="font-serif-luxury text-xl font-bold text-white">Your Shopping Bag</h3>
+        <button id="closeCartBtn" class="rounded-full p-1.5 text-zinc-400 hover:bg-white/10 hover:text-white">
+          <i data-lucide="x" class="h-5 w-5"></i>
+        </button>
+      </div>
+
+      <div id="cartList" class="flex-1 space-y-4 overflow-y-auto p-6"></div>
+
+      <div class="border-t border-white/10 bg-zinc-900/80 p-6">
+        <div class="flex items-center justify-between text-sm text-zinc-400">
+          <span>Insured Global Shipping</span>
+          <span class="font-semibold text-amber-400">COMPLIMENTARY</span>
+        </div>
+        <div class="mt-3 flex items-center justify-between text-lg font-bold text-white">
+          <span>Estimated Total</span>
+          <span id="cartTotal">$0.00</span>
+        </div>
+        <button id="checkoutAction" class="mt-5 w-full rounded-full bg-amber-500 py-3.5 text-sm font-bold text-zinc-950 transition hover:bg-amber-400 disabled:opacity-40">
+          Proceed to Checkout
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-zinc-950 py-12 text-center text-xs text-zinc-500">
+    <p class="font-serif-luxury text-base font-bold text-zinc-300">CEYLON AURA</p>
+    <p class="mt-2">&copy; 2026 Ceylon Aura Luxury Goods. Crafted as a modern e-commerce portfolio showcase.</p>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
